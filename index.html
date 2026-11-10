@@ -4,6 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#121413" />
+    <script>
+      (() => {
+        let theme = 'dark';
+        try { if (localStorage.getItem('portfolio-theme') === 'light') theme = 'light'; } catch {}
+        document.documentElement.dataset.theme = theme;
+        document.querySelector('meta[name="theme-color"]').content = theme === 'light' ? '#f7f6f0' : '#121413';
+      })();
+    </script>
     <meta name="description" content="Suraj Tiwari — Software engineer building reliable Rust and Python backends, thoughtful React interfaces, and AI-powered applications. Explore selected projects and experience." />
     <meta property="og:title" content="Suraj Tiwari — Software Engineer" />
     <meta property="og:description" content="Good ideas. Great systems. Real impact. Explore my work in backend engineering, full-stack development, and AI." />

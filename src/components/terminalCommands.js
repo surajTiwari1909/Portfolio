@@ -9,12 +9,27 @@ export const commands = [
   ['contact', 'Start a conversation'],
   ['resume', 'Download my resume'],
   ['clear', 'Start with a clean terminal'],
+  ['ls', 'List portfolio sections'],
+  ['pwd', 'Show the current directory'],
+  ['whoami', 'Show the portfolio owner'],
+  ['echo', 'Print a message: echo hello'],
+  ['history', 'Show command history'],
 ];
 
 export function runCommand(input) {
-  const command = input.trim().toLowerCase();
+  const trimmed = input.trim();
+  const command = trimmed.toLowerCase();
   if (!command) return null;
+  if (/^echo(?:\s|$)/i.test(trimmed)) {
+    return { lines: [{ text: trimmed.replace(/^echo\s*/i, '') }] };
+  }
   switch (command) {
+    case 'ls':
+      return { lines: [{ text: 'about/     skills/    projects/    experience/    contact/    resume.pdf' }] };
+    case 'pwd':
+      return { lines: [{ text: '/home/suraj/portfolio' }] };
+    case 'whoami':
+      return { lines: [{ text: 'suraj — Suraj Tiwari, software engineer' }] };
     case 'clear':
       return { clear: true, lines: [] };
     case 'help':
@@ -41,7 +56,7 @@ export function runCommand(input) {
       return { lines: projects.flatMap(project => [
         { text: `${project.name} — ${project.status}` },
         { text: project.description },
-        { text: `↗ ${project.repo} on GitHub`, href: `${github}/${project.repo}` },
+        ...(project.repo ? [{ text: `↗ ${project.repo} on GitHub`, href: `${github}/${project.repo}` }] : []),
         ...(project.live ? [{ text: '↗ Visit live project', href: project.live }] : []),
       ]) };
     case 'experience':
@@ -61,6 +76,6 @@ export function runCommand(input) {
     case 'resume':
       return { lines: [{ text: '↓ Download Suraj_Tiwari.pdf', href: '/resume/Suraj_Tiwari.pdf', download: true }] };
     default:
-      return { error: true, lines: [{ text: `Command not found: ${input.trim()}. Type "help" to see what you can explore.` }] };
+      return { error: true, lines: [{ text: `portfolio-shell: command not found: ${trimmed}` }, { text: 'Type help to list available commands.' }] };
   }
 }

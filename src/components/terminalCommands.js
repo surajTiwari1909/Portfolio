@@ -62,7 +62,7 @@ export function runCommand(input) {
     case 'experience':
       return { lines: [
         { text: 'Jan 2026 — Present   Software Engineer · Salubrious Technologies' },
-        { text: 'May 2025 — Dec 2025  Software Engineer · WealthFino Capital' },
+        { text: 'Mar 2025 — Dec 2025  Software Engineer · WealthFino Capital' },
         { text: 'Dec 2024 — May 2025  Software Engineering Intern · Analyze Infotech' },
         { text: 'Read the full story ↓', href: '#experience' },
       ] };

@@ -32,7 +32,7 @@ const experience = [
     },
   },
   {
-    date: 'MAY 2025 — DEC 2025',
+    date: 'MAR 2025 — DEC 2025',
     company: 'WealthFino Capital',
     role: 'Software Engineer',
     location: 'Bangalore',

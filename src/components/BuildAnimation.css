@@ -44,7 +44,7 @@
 .build-window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #eca578; }
 .build-window-dots i:nth-child(2) { background: #c0b67b; }
 .build-window-dots i:nth-child(3) { background: #8fa780; }
-.build-editor { padding: 27px 20px 28px; background: linear-gradient(125deg, #eca57806, transparent 70%); }
+.build-editor { padding: 27px 20px 28px; }
 .build-code-line { display: flex; gap: 22px; font: 12px/2.1 var(--mono); white-space: pre; }
 .build-code-line>span { color: #68745e; user-select: none; }
 .build-code-line code { font: inherit; color: #d6dfc8; }

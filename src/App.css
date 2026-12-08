@@ -445,7 +445,7 @@ h2>span {
 }
 
 .quiz .project-visual {
-  background:radial-gradient(ellipse at bottom,#586348,#2a3227);
+  background:#353e31;
 }
 
 .quiz-preview {
@@ -539,7 +539,7 @@ h2>span {
 }
 
 .rag .project-visual {
-  background:radial-gradient(ellipse at bottom,#494447,#28292b);
+  background:#35373b;
 }
 
 .api-preview {
@@ -626,7 +626,7 @@ h2>span {
 }
 
 .food .project-visual {
-  background:radial-gradient(ellipse at bottom,#775946,#403326);
+  background:#4a3c32;
 }
 
 .food-preview {
@@ -1183,7 +1183,7 @@ h2>span {
 
 .contact-section {
   border-block:1px solid #38422e;
-  background:radial-gradient(ellipse at right bottom,#40452a44,transparent 65%),#1c2218;
+  background:#1c2218;
 }
 
 .contact-inner {
@@ -2420,8 +2420,7 @@ h2>span {
   height: 100%;
   transform: scaleX(0);
   transform-origin: left;
-  background: linear-gradient(90deg, #c88b61, #eca578, #ffe0b5);
-  box-shadow: 0 0 12px #eca57866;
+  background: var(--accent);
 }
 /* Avoid competing with the viewport entrance when filters change. */
 .project-grid .project-card {
@@ -2445,7 +2444,7 @@ h2>span {
   height: 3px;
   margin-top: 18px;
   border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent), #ffd8b1);
+  background: var(--accent);
   transform: scaleX(var(--heading-progress, 1));
   transform-origin: left;
 }
@@ -2456,7 +2455,7 @@ h2>span {
   top: 14px;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(var(--accent), #bd936b);
+  background: var(--accent);
   transform: scaleY(var(--journey-progress, 0));
   transform-origin: top;
   pointer-events: none;
@@ -2468,7 +2467,7 @@ h2>span {
 .experience-row[data-journey-reached='true'] .timeline-dot {
   border-color: var(--accent);
   background: var(--accent);
-  box-shadow: 0 0 0 5px #eca57813, 0 0 16px #eca57835;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 15%, transparent);
 }
 .timeline-dot {
   transition: background .3s, border-color .3s, box-shadow .3s;
